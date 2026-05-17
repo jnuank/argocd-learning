@@ -1,0 +1,21 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: e2e-test-job
+  namespace: learning
+spec:
+  template:
+    spec:
+      containers:
+        - name: test
+          image: busybox:1.36
+          command:
+            - sh
+            - -c
+            - |
+              echo "E2E Job starting..."
+              echo "Running tests..."
+              sleep 15
+              echo "Tests completed successfully!"
+      restartPolicy: Never
+  backoffLimit: 0

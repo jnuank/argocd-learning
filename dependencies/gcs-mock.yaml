@@ -1,0 +1,38 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: gcs-svc
+  namespace: learning
+spec:
+  ports:
+    - port: 4443
+      targetPort: 4443
+      name: http
+  selector:
+    app: gcs-mock
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: gcs-mock
+  namespace: learning
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: gcs-mock
+  template:
+    metadata:
+      labels:
+        app: gcs-mock
+    spec:
+      containers:
+        - name: fake-gcs-server
+          image: fsouza/fake-gcs-server:1.52.1
+          args:
+            - -scheme
+            - http
+            - -port
+            - "4443"
+          ports:
+            - containerPort: 4443
