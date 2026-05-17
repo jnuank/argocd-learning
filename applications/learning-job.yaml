@@ -1,0 +1,18 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: learning-job
+  namespace: argocd
+spec:
+  project: default
+  source:
+    repoURL: https://github.com/jnuank/argocd-learning.git
+    targetRevision: main
+    path: job
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: learning
+  syncPolicy:
+    syncOptions:
+      - CreateNamespace=false
+      - PruneLast=true
